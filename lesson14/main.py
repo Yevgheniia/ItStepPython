@@ -104,6 +104,26 @@ while True:
                 counts[ind] = 0
                 print(f"Ви ввелі більше ніж додали в кошик. Товар {temp_product} видалено")
 
+    elif command == 3:
+        sum = 0
+
+        for i in range(len(products)):
+            sum = sum + prices[i] * counts [i]
+
+        print(f"Загальна сума складає {sum} грн ")
+
+    elif command == 4:
+
+        for i in range(len(counts)):
+            counts[i] = 0
+
+    elif command == 5:
+        products.append(input("Введіть назву товару: "))
+        prices.append(int(input("Введіть вартість товару: ")))
+        counts.append(0)
+    else:
+        print("Ви ввели невірний номер команди. ")
+        continue
 
 
 
