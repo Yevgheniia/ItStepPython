@@ -56,4 +56,56 @@
 # # Завдання 3
 
 students =[["Anna", "Petrova", 25, "manager", [12, 10, 9] ],["Petro", "Ivanov", 23, "IT", [11, 4, 7] ],["Olena", "Mihajlenko", 22, "doctor", [10, 8, 10] ]]
-command = int(input(1. додати нового студента 2. переглянути всіх студентів 3. знайти студента за прізвищем 4. додати оцінку студенту 5. показати середній бал студента 6. видалити студента 7. вихід ))
+while True:
+    command = int(input("1 - додати нового студента \n2 - переглянути всіх студентів \n3 - знайти студента за прізвищем \n4 - додати оцінку студенту \n5 - показати середній бал студента \n6 - видалити студента \n7 - вихід \nВаш вибір:  "))
+
+    if command == 7:
+        break
+
+    elif command == 1:
+        student_new = []
+        name_temp = input("Введіть ім'я студента: ")
+        surname_temp = input("Введіть прізвище студента: ")
+        old_temp = int(input("Введіть вік студента: "))
+        prof_temp = input("Введіть професію студента: ")
+        grade_temp = input("введіть оцінки через пробіл")
+
+        grade_arr = grade_temp.split()
+        student_new.append(name_temp)
+        student_new.append(surname_temp)
+        student_new.append(old_temp)
+        student_new.append(prof_temp)
+        student_new.append(grade_arr)
+        students.append(student_new)
+    elif command == 2:
+        for student in students:
+            print(f"Ім'я: {student[0]}")
+            print(f"Прізвище: {student[1]}")
+            print(f"Вік: {student[2]} років")
+            print(f"Спеціалізація: {student[3]}")
+            print(f"Оцінки: {', '.join(map(str, student[4]))}")
+    elif command == 3:
+        surname_find = input("Введіть прізвище студента, якого треба знайти: ")
+        for student in students:
+            if student[1] == surname_find:
+                print(f"Ім'я: {student[0]}")
+                print(f"Прізвище: {student[1]}")
+                print(f"Вік: {student[2]} років")
+                print(f"Спеціалізація: {student[3]}")
+                print(f"Оцінки: {', '.join(map(str, student[4]))}")
+    elif command == 4:
+        for student in students:
+            grade_user_temp = int(input("введіть оцінку, яку треба додати"))
+            student[4].append(grade_user_temp)
+    elif command == 5:
+        for student in students:
+            sum_grade = 0
+            count_grade = 0
+            for grade in student[4]:
+                sum_grade += grade
+                count_grade += 1
+            average_grade = sum_grade/count_grade
+            print(f"У студента {student[0]} середній бал складає {average_grade}")
+
+
+
