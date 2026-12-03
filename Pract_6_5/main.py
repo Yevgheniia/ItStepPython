@@ -15,10 +15,6 @@
 #     bad_names[i] = bad_names[i].title()
 #
 # print(bad_names)
-from curses.ascii import isdigit
-from os import name
-
-from lesson14.main import command
 
 # # Завдання 2
 #
