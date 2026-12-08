@@ -19,9 +19,9 @@
 #
 # delivery = calculate_delivery(1500)
 # print(delivery)
-
+#
 # # Завдання 3
-
+#
 def get_positive_number(prompt):
     while True:
         number = int(input(prompt))
@@ -31,11 +31,54 @@ def get_positive_number(prompt):
 
         else:
             print("Ви ввелі від'ємне число")
-            continue
-    pass
+#
+# age = get_positive_number("Введіть ваш вік: ")
+# print("Ваш вік:", age)
+#
+# # Завдання 4
+# order_cost = get_positive_number("Введіть вартість замовлення: ")
+# delivery_cost = calculate_delivery(order_cost)
+# print(f"Вартість замовлення складає: {order_cost} грн\nВартість доставки: {delivery_cost} грн")
 
-age = get_positive_number("Введіть ваш вік: ")
-print("Ваш вік:", age)
+
+# # Завдання 5
+# def draw_line(line_length, symbol, is_horizontal):
+#     if not is_horizontal:
+#         for i in range(line_length):
+#             print(symbol)
+#     else:
+#         for i in range(line_length):
+#             if i != (line_length-1):
+#                 print(symbol, end="")
+#             else:
+#                 print(symbol)
+#
+# draw_line(7, "*", True)
+# draw_line(5, "|", False)
+# # Завдання 6
+
+regular_ticket_price = 150
+VIP_ticket_price = 250
+
+def calculate_order_price(ticket_count, ticket_type):
+    ticket_type = ticket_type.lower()
+    if ticket_type == ("vip"):
+        if ticket_count >= 4:
+            order_sum = (VIP_ticket_price * ticket_count) * 0.9
+        else:
+            order_sum = VIP_ticket_price * ticket_count
+    else:
+        if ticket_count >= 4:
+            order_sum = (regular_ticket_price * ticket_count) * 0.9
+        else:
+            order_sum = regular_ticket_price * ticket_count
+    return order_sum
+
+ticket_count_user = get_positive_number("Введіть кількість квитків: ")
+type_ticket = input("Введіть тип квитка VIP або звичайний: ")
+
+print(f"Вартість замовлення: {calculate_order_price(ticket_count_user, type_ticket)} грн")
+
 
 
 
