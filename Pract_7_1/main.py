@@ -55,11 +55,8 @@ def get_positive_number(prompt):
 #
 # draw_line(7, "*", True)
 # draw_line(5, "|", False)
+
 # # Завдання 6
-
-regular_ticket_price = 150
-VIP_ticket_price = 250
-
 def calculate_order_price(ticket_count, ticket_type):
     ticket_type = ticket_type.lower()
     if ticket_type == ("vip"):
@@ -74,10 +71,31 @@ def calculate_order_price(ticket_count, ticket_type):
             order_sum = regular_ticket_price * ticket_count
     return order_sum
 
-ticket_count_user = get_positive_number("Введіть кількість квитків: ")
-type_ticket = input("Введіть тип квитка VIP або звичайний: ")
+regular_ticket_price = 150
+VIP_ticket_price = 250
 
-print(f"Вартість замовлення: {calculate_order_price(ticket_count_user, type_ticket)} грн")
+while True:
+    command = int(input("Введіть команду: \n1. показати ціни на квитки \n2. купити квитки \n3. вихід \nВаш вибір: "))
+    if command == 3:
+        break
+    elif command == 1:
+        print(f"Вартість квитків: \nVIP: {VIP_ticket_price} грн\nЗвичайний: {regular_ticket_price} грн")
+    elif command == 2:
+        ticket_count_user = get_positive_number("Введіть кількість квитків, яку Ви хочете придбати: ")
+        type_ticket = input("Введіть тип квитка VIP або звичайний: ")
+        order_total = calculate_order_price(ticket_count_user, type_ticket)
+
+        print(f"Вартість замовлення: {order_total} грн")
+    else:
+        print("Ви ввели недійсну команду")
+        continue
+
+
+
+
+
+
+
 
 
 
