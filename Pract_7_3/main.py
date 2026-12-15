@@ -67,9 +67,40 @@
 
 # # Завдання 3
 
-def get_travel_items(day, season = "summer", travel_items = ["паспорт", "зарядка", "гроші"], more_items = None):
+# def get_travel_items(
+#         day: int,
+#         season = "summer",
+#         travel_items = ["паспорт", "зарядка", "гроші"],
+#         more_items = None):
+#
+#     if season.lower() == "summer":
+#         more_items = ["сонцезахисний крем", "окуляри"]
+#     elif season.lower() == "winter":
+#         more_items = [" шапку", "рукавиці"]
+#     elif season.lower() == "autumn":
+#         more_items = [" дощовик"]
+#     else:
+#         more_items =[]
+#
+#     if day > 7:
+#         more_items.append("додатковий одяг")
+#
+#     trip_items = travel_items.copy()
+#     for item in more_items:
+#         trip_items.append(item)
+#
+#     return trip_items
+#
+# final_trip_list_summer = get_travel_items(3)
+# print(final_trip_list_summer)
+#
+# final_trip_list_winter = get_travel_items(3, "Winter")
+# print(final_trip_list_winter)
+#
+# final_trip_list_autumn = get_travel_items(10, "autumn")
+# print(final_trip_list_autumn)
 
-
+# # Завдання 4
 
 
 
