@@ -1,5 +1,9 @@
 # # Завдання 1
-# def describe_product(name, price, currency="грн", available=True):
+# def describe_product(
+#         name: str,
+#         price: float,
+#         currency="грн",
+#         available=True):
 #     print(f"Товар: {name}")
 #     print(f"Ціна: {price} {currency}")
 #
@@ -16,45 +20,55 @@
 # describe_product("ноутбук",25000)
 # describe_product("лампа",21.50,"usd",False)
 # describe_product(currency = "usd", name = "лампа", price = 21.50, available = False)
-from curses.ascii import isdigit
+
 
 
 # # Завдання 2
 
-def cafe_order(name_product, size_product, sugar_count, milk = "Без молока",  isInCafe = False ):
+# def cafe_order(
+#         name_product: str,
+#         size_product: str,
+#         sugar_count: int,
+#         milk = "Без молока",
+#         isInCafe = False ):
+#
+#     print(name_product)
+#
+#     if size_product.lower() == "малий" or size_product.lower() == "середній" or size_product.lower() == "великий":
+#         print(f"{size_product} розмір")
+#     else:
+#         print("Ви ввели невірний розмір напою. Повторіть замовлення")
+#         return -1
+#
+#     if milk.lower() == "звичайне" or milk.lower() == "вівсяне" or milk.lower() == "мигдальне":
+#         print(f"{milk} молоко", end=",")
+#     elif milk.lower() == "без молока":
+#         print(milk, end=",")
+#     else:
+#         print("Ви ввели невірнe молоко. Повторіть замовлення")
+#         return -1
+#
+#     if sugar_count > 0:
+#         print(f"{sugar_count} ложки цукру")
+#     elif sugar_count == 0:
+#         print("Без цукру")
+#     else:
+#         print("Ви ввели невірну кількість цукру. Повторіть замовлення")
+#         return -1
+#
+#     if isInCafe == True:
+#         print("В закладі")
+#     else:
+#         print("З собою")
+#
+#
+# cafe_order("Лате","середній", 2, "вівсяне", False)
+# cafe_order("Капучино","великий", 0)
 
-    print(name_product)
+# # Завдання 3
 
-    if size_product.lower() == "малий" or size_product.lower() == "середній" or size_product.lower() == "великий":
-        print(f"{size_product} розмір")
-    else:
-        print("Ви ввели невірний розмір напою. Повторіть замовлення")
-        return -1
+def get_travel_items(day, season = "summer", travel_items = ["паспорт", "зарядка", "гроші"], more_items = None):
 
-    if milk.lower() == "звичайне" or milk.lower() == "вівсяне" or milk.lower() == "мигдальне":
-        print(f"{milk} молоко", end=",")
-    elif milk.lower() == "без молока":
-        print(milk, end=",")
-    else:
-        print("Ви ввели невірнe молоко. Повторіть замовлення")
-        return -1
-
-    if sugar_count > 0:
-        print(f"{sugar_count} ложки цукру")
-    elif sugar_count == 0:
-        print("Без цукру")
-    else:
-        print("Ви ввели невірну кількість цукру. Повторіть замовлення")
-        return -1
-
-    if isInCafe == True:
-        print("В закладі")
-    else:
-        print("З собою")
-
-
-cafe_order("Лате","середній", 2, "вівсяне", False)
-cafe_order("Капучино","великий", 0)
 
 
 
